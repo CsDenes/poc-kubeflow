@@ -1,0 +1,15 @@
+# KServe controller only, in Standard mode: plain Deployments/Services,
+# so neither Knative nor Istio is needed.
+kserve:
+  controller:
+    deploymentMode: Standard
+    imagePullPolicy: IfNotPresent
+    gateway:
+      disableIngressCreation: true
+    resources:
+      requests: {cpu: 20m, memory: 100Mi}
+      limits: {cpu: 500m, memory: 300Mi}
+    rbacProxy:
+      resources:
+        requests: {cpu: 10m, memory: 32Mi}
+        limits: {cpu: 100m, memory: 128Mi}

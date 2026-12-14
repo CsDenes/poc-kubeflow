@@ -1,0 +1,41 @@
+# Reusable template for scikit-learn training. It uses the KServe sklearn server
+# image, so the model is trained and served with the same scikit-learn version.
+apiVersion: trainer.kubeflow.org/v1alpha1
+kind: TrainingRuntime
+metadata:
+  name: sklearn
+  labels:
+    trainer.kubeflow.org/framework: sklearn
+spec:
+  mlPolicy:
+    numNodes: 1
+  template:
+    spec:
+      replicatedJobs:
+        - name: node
+          template:
+            metadata:
+              labels:
+                trainer.kubeflow.org/trainjob-ancestor-step: trainer
+            spec:
+              backoffLimit: 0
+              template:
+                spec:
+                  restartPolicy: Never
+                  containers:
+                    - name: node
+                      image: kserve/sklearnserver:v0.21.0
+                      command: [python, /code/train.py]
+                      resources:
+                        requests: {cpu: 200m, memory: 256Mi}
+                        limits: {memory: 512Mi}
+                      volumeMounts:
+                        - {name: code, mountPath: /code}
+                        - {name: models, mountPath: /models}
+                  volumes:
+                    - name: code
+                      configMap:
+                        name: train-code
+                    - name: models
+                      persistentVolumeClaim:
+                        claimName: model-store

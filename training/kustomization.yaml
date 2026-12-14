@@ -1,0 +1,12 @@
+# Everything that is set up once: namespace, model storage, runtime, training code.
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+namespace: ml-poc
+resources:
+  - base.yaml
+  - runtime.yaml
+configMapGenerator:
+  - name: train-code
+    files: [train.py]
+generatorOptions:
+  disableNameSuffixHash: true

@@ -1,0 +1,18 @@
+# Template: poc.sh replaces __VERSION__. A new version changes storageUri,
+# which makes KServe roll out new pods.
+apiVersion: serving.kserve.io/v1beta1
+kind: InferenceService
+metadata:
+  name: iris
+  namespace: ml-poc
+  annotations:
+    serving.kserve.io/deploymentMode: Standard
+    serving.kserve.io/autoscalerClass: none
+spec:
+  predictor:
+    minReplicas: 1
+    model:
+      modelFormat:
+        name: sklearn
+      runtime: sklearn
+      storageUri: pvc://model-store/iris/__VERSION__

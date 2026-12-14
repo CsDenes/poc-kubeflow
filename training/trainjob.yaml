@@ -1,0 +1,16 @@
+# Template: poc.sh replaces __VERSION__ and __REG_C__.
+apiVersion: trainer.kubeflow.org/v1alpha1
+kind: TrainJob
+metadata:
+  name: iris-__VERSION__
+  namespace: ml-poc
+spec:
+  runtimeRef:
+    apiGroup: trainer.kubeflow.org
+    kind: TrainingRuntime
+    name: sklearn
+  trainer:
+    numNodes: 1
+    env:
+      - {name: MODEL_DIR, value: /models/iris/__VERSION__}
+      - {name: REG_C, value: "__REG_C__"}
